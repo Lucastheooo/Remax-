@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RE/MAX OPERATION — REPRESENTAÇÃO do globo "Presente".
+  ⚠️ PLACEHOLDER: substitua pelo ATIVO OFICIAL do globo (ver docs/04-globo.md).
+  O globo não pode ser alterado/recriado em produção. Cores = tokens globe.*.
+-->
+<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Globo RE/MAX OPERATION (representação — substituir pelo ativo oficial)">
+  <defs>
+    <clipPath id="balloon">
+      <path d="M100 8 C158 8 188 52 188 104 C188 150 150 188 116 214
+               C108 220 104 226 100 236 C96 226 92 220 84 214
+               C50 188 12 150 12 104 C12 52 42 8 100 8 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#balloon)">
+    <!-- Top: vermelho primário do globo -->
+    <rect x="0" y="0" width="200" height="92" fill="#DC1C2E"/>
+    <!-- Faixa branca central -->
+    <rect x="0" y="92" width="200" height="44" fill="#FFFFFF"/>
+    <!-- Base: azul primário do globo -->
+    <rect x="0" y="136" width="200" height="164" fill="#004E9B"/>
+
+    <!-- Gomos (gores): faixas mais escuras dão volume. Tons = decomposições do globo. -->
+    <g>
+      <!-- vermelho -->
+      <rect x="12"  y="0" width="25" height="92" fill="#A51220" opacity="0.55"/>
+      <rect x="62"  y="0" width="25" height="92" fill="#C61828" opacity="0.6"/>
+      <rect x="112" y="0" width="25" height="92" fill="#C61828" opacity="0.6"/>
+      <rect x="162" y="0" width="26" height="92" fill="#A51220" opacity="0.55"/>
+      <!-- azul -->
+      <rect x="12"  y="136" width="25" height="164" fill="#003471" opacity="0.55"/>
+      <rect x="62"  y="136" width="25" height="164" fill="#004185" opacity="0.6"/>
+      <rect x="112" y="136" width="25" height="164" fill="#004185" opacity="0.6"/>
+      <rect x="162" y="136" width="26" height="164" fill="#003471" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- Logotipo RE/MAX na faixa branca -->
+  <text x="100" y="124" text-anchor="middle" font-style="italic"
+        font-family="Gotham, Montserrat, Arial, sans-serif" font-weight="900" font-size="30">
+    <tspan fill="#DC1C2E">RE</tspan><tspan fill="#004E9B">/</tspan><tspan fill="#DC1C2E">MAX</tspan>
+  </text>
+
+  <!-- Cordas + cesta (cinza 90% do globo) -->
+  <line x1="86" y1="232" x2="90" y2="248" stroke="#414042" stroke-width="2"/>
+  <line x1="114" y1="232" x2="110" y2="248" stroke="#414042" stroke-width="2"/>
+  <path d="M88 248 L112 248 L108 268 L92 268 Z" fill="#414042"/>
+</svg>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RE/MAX OPERATION — Design System · Style Guide</title>
+
+<!-- Fonte única de cor/fonte: os tokens. Nenhum HEX solto no CSS de tela. -->
+<link rel="stylesheet" href="../tokens/tokens.css" />
+
+<style>
+  /* ============ Layout base (tudo via tokens --rmx-*) ============ */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--rmx-font-family-primary);
+    color: var(--rmx-color-secondary-gray-700);
+    background: var(--rmx-color-primary-white);
+    line-height: var(--rmx-line-height-normal);
+  }
+  h1, h2, h3 { font-family: var(--rmx-font-family-primary); margin: 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--rmx-color-globe-gradient-from);
+    padding: 2px 6px; border-radius: var(--rmx-radius-sm);
+    font-size: 0.85em; color: var(--rmx-color-secondary-blue-navy);
+  }
+
+  /* Header / nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--rmx-color-primary-white);
+    border-bottom: 2px solid var(--rmx-color-secondary-gray-200);
+    padding: var(--rmx-space-md) var(--rmx-space-xl);
+    display: flex; align-items: center; gap: var(--rmx-space-lg); flex-wrap: wrap;
+  }
+  header .brand {
+    font-weight: var(--rmx-font-weight-ultra); font-style: italic;
+    font-size: var(--rmx-font-size-heading); letter-spacing: var(--rmx-letter-spacing-tight);
+  }
+  header .brand .r { color: var(--rmx-color-primary-red); }
+  header .brand .b { color: var(--rmx-color-primary-blue); }
+  header .brand .op {
+    font-style: normal; font-weight: var(--rmx-font-weight-medium);
+    color: var(--rmx-color-logo-operation-gray); font-size: 0.5em; /* 50% — regra do manual */
+    letter-spacing: var(--rmx-letter-spacing-wide); margin-left: 0.3em;
+  }
+  nav { display: flex; gap: var(--rmx-space-md); flex-wrap: wrap; }
+  nav a {
+    color: var(--rmx-color-secondary-gray-700); text-decoration: none;
+    font-size: var(--rmx-font-size-caption); font-weight: var(--rmx-font-weight-medium);
+    text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide);
+  }
+  nav a:hover { color: var(--rmx-color-primary-red); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: var(--rmx-space-2xl) var(--rmx-space-xl); }
+  section { padding: var(--rmx-space-2xl) 0; border-bottom: 1px solid var(--rmx-color-secondary-gray-200); }
+  .eyebrow {
+    color: var(--rmx-color-primary-red); font-weight: var(--rmx-font-weight-bold);
+    text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide);
+    font-size: var(--rmx-font-size-caption); margin-bottom: var(--rmx-space-sm);
+  }
+  section > h2 {
+    font-size: var(--rmx-font-size-title); font-weight: var(--rmx-font-weight-bold);
+    letter-spacing: var(--rmx-letter-spacing-tight); color: var(--rmx-color-secondary-blue-navy);
+    margin-bottom: var(--rmx-space-md);
+  }
+  section > p.lead { font-size: var(--rmx-font-size-body-lg); max-width: 70ch; margin: 0 0 var(--rmx-space-lg); }
+  h3.sub { font-size: var(--rmx-font-size-subtitle); font-weight: var(--rmx-font-weight-medium);
+           color: var(--rmx-color-secondary-gray-700); margin: var(--rmx-space-xl) 0 var(--rmx-space-md); }
+
+  /* ============ Swatches de cor ============ */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--rmx-space-md); }
+  .swatch { border: 1px solid var(--rmx-color-secondary-gray-200); border-radius: var(--rmx-radius-md); overflow: hidden; }
+  .swatch .chip { height: 96px; }
+  .swatch .meta { padding: var(--rmx-space-sm) var(--rmx-space-md); }
+  .swatch .name { font-weight: var(--rmx-font-weight-bold); font-size: var(--rmx-font-size-caption); color: var(--rmx-color-secondary-blue-navy); }
+  .swatch .spec { font-size: var(--rmx-font-size-small); color: var(--rmx-color-secondary-gray-500); margin-top: 2px; line-height: 1.45; }
+
+  /* ============ Tipografia ============ */
+  .typescale > div { padding: var(--rmx-space-sm) 0; border-bottom: 1px dashed var(--rmx-color-secondary-gray-200); display: flex; align-items: baseline; gap: var(--rmx-space-lg); flex-wrap: wrap; }
+  .typescale .tag { font-size: var(--rmx-font-size-small); color: var(--rmx-color-secondary-gray-400); min-width: 150px; }
+  .weights { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: var(--rmx-space-md); margin-top: var(--rmx-space-lg); }
+  .weights div { font-size: var(--rmx-font-size-subtitle); }
+
+  /* ============ Logo wordmark (texto Gotham) ============ */
+  .wm { font-family: var(--rmx-font-family-primary); font-weight: var(--rmx-font-weight-ultra);
+        font-style: italic; letter-spacing: var(--rmx-letter-spacing-tight); line-height: 1; white-space: nowrap; }
+  .wm .reg { font-size: 0.32em; font-style: normal; font-weight: var(--rmx-font-weight-book); vertical-align: super; }
+  .wm--full .red { color: var(--rmx-color-primary-red); }
+  .wm--full .blue { color: var(--rmx-color-primary-blue); }
+  .wm--black span { color: var(--rmx-color-logo-black); }
+  .wm--white span { color: var(--rmx-color-primary-white); }
+
+  .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: var(--rmx-space-md); }
+  .logo-card { border: 1px solid var(--rmx-color-secondary-gray-200); border-radius: var(--rmx-radius-md);
+               padding: var(--rmx-space-xl); display: flex; flex-direction: column; align-items: center; gap: var(--rmx-space-md); }
+  .logo-card .cap { font-size: var(--rmx-font-size-caption); color: var(--rmx-color-secondary-gray-500); text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide); }
+  .logo-card.dark { background: var(--rmx-color-globe-gray-90); }
+  .logo-card.dark .cap { color: var(--rmx-color-secondary-gray-200); }
+
+  /* ============ Lockup RE/MAX + OPERATION (geometria via tokens) ============
+     Base de cálculo H = --h (px). Ratios vêm dos tokens --rmx-logo-*.        */
+  .lockup { display: inline-flex; align-items: center; }
+  .lockup .stack { display: flex; }
+  .lockup .wordmark { font-size: var(--h); }              /* RE/MAX = H */
+  .lockup .op {
+    font-family: var(--rmx-font-family-primary);
+    font-weight: var(--rmx-font-weight-medium);           /* Gotham Medium (obrigatório) */
+    text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide);
+    line-height: 1; white-space: nowrap;
+  }
+  .lockup.op-gray .op { color: var(--rmx-color-logo-operation-gray); } /* #414042 */
+  .lockup.op-blue .op { color: var(--rmx-color-logo-operation-blue); } /* #004E9B */
+
+  /* OPERATION abaixo: 50% da altura; gap vertical = haste do "M" */
+  .lockup.below .stack { flex-direction: column; align-items: flex-start;
+    gap: calc(var(--h) * var(--rmx-logo-gap-m-stem)); }
+  .lockup.below .op { font-size: calc(var(--h) * var(--rmx-logo-operation-below-ratio)); }
+
+  /* OPERATION ao lado: 100% (mesma altura); gap horizontal = haste do "M" */
+  .lockup.beside .stack { flex-direction: row; align-items: baseline;
+    gap: calc(var(--h) * var(--rmx-logo-gap-m-stem)); }
+  .lockup.beside .op { font-size: calc(var(--h) * var(--rmx-logo-operation-beside-ratio)); }
+
+  /* Globo afastado 50% da altura do RE/MAX */
+  .lockup.with-globe { gap: calc(var(--h) * var(--rmx-logo-globe-gap-ratio)); }
+  .lockup .globe { height: calc(var(--h) * 2.4); width: auto; display: block; }
+
+  .lockup-row { display: flex; gap: var(--rmx-space-2xl); flex-wrap: wrap; align-items: flex-start; }
+  .lockup-card { border: 1px solid var(--rmx-color-secondary-gray-200); border-radius: var(--rmx-radius-md);
+                 padding: var(--rmx-space-xl); display: flex; flex-direction: column; gap: var(--rmx-space-md); align-items: flex-start; }
+  .lockup-card .cap { font-size: var(--rmx-font-size-caption); color: var(--rmx-color-secondary-gray-500); }
+
+  /* ============ Globo ============ */
+  .globe-wrap { display: flex; gap: var(--rmx-space-xl); flex-wrap: wrap; align-items: center; }
+  .globe-stage { /* fundo NEUTRO, clear space, nada se sobrepõe (regras do manual) */
+    background: var(--rmx-color-globe-gradient-from);
+    border: 1px solid var(--rmx-color-secondary-gray-200); border-radius: var(--rmx-radius-md);
+    padding: var(--rmx-space-2xl); display: flex; align-items: center; justify-content: center; }
+  .globe-stage img { height: 240px; width: auto; display: block; }
+
+  /* ============ Componentes ============ */
+  .row { display: flex; gap: var(--rmx-space-md); flex-wrap: wrap; align-items: center; }
+  .btn { font-family: var(--rmx-font-family-primary); font-weight: var(--rmx-font-weight-medium);
+         text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide);
+         border-radius: var(--rmx-radius-sm); cursor: pointer; line-height: 1;
+         padding: var(--rmx-space-sm) var(--rmx-space-lg); font-size: var(--rmx-font-size-body); }
+  .btn--primary { background: var(--rmx-color-primary-blue); color: var(--rmx-color-primary-white); border: 2px solid var(--rmx-color-primary-blue); }
+  .btn--danger  { background: var(--rmx-color-primary-red);  color: var(--rmx-color-primary-white); border: 2px solid var(--rmx-color-primary-red); }
+  .btn--secondary { background: var(--rmx-color-primary-white); color: var(--rmx-color-secondary-blue-navy); border: 2px solid var(--rmx-color-primary-blue); }
+  .badge { display: inline-flex; align-items: center; font-family: var(--rmx-font-family-primary);
+           font-weight: var(--rmx-font-weight-medium); font-size: var(--rmx-font-size-small);
+           letter-spacing: var(--rmx-letter-spacing-wide); text-transform: uppercase;
+           padding: var(--rmx-space-xs) var(--rmx-space-sm); border-radius: var(--rmx-radius-pill); }
+  .badge--red  { background: var(--rmx-color-primary-red);  color: var(--rmx-color-primary-white); }
+  .badge--blue { background: var(--rmx-color-primary-blue); color: var(--rmx-color-primary-white); }
+  .badge--soft { background: var(--rmx-color-secondary-blue-light); color: var(--rmx-color-secondary-blue-navy); }
+  .badge--neutral { background: var(--rmx-color-secondary-gray-200); color: var(--rmx-color-secondary-gray-700); }
+
+  /* ============ Tabela de acessibilidade ============ */
+  table { border-collapse: collapse; width: 100%; font-size: var(--rmx-font-size-caption); }
+  th, td { text-align: left; padding: var(--rmx-space-sm) var(--rmx-space-md); border-bottom: 1px solid var(--rmx-color-secondary-gray-200); }
+  th { color: var(--rmx-color-secondary-blue-navy); text-transform: uppercase; letter-spacing: var(--rmx-letter-spacing-wide); font-size: var(--rmx-font-size-small); }
+  .pill { padding: 2px 8px; border-radius: var(--rmx-radius-pill); font-size: var(--rmx-font-size-small); font-weight: var(--rmx-font-weight-bold); }
+  .pill.aaa { background: var(--rmx-color-secondary-blue-light); color: var(--rmx-color-secondary-blue-navy); }
+  .pill.aa  { background: var(--rmx-color-secondary-gray-200); color: var(--rmx-color-secondary-gray-700); }
+
+  /* ============ Galeria "NÃO FAZER" ============ */
+  .donts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: var(--rmx-space-md); }
+  .dont { position: relative; border: 1px solid var(--rmx-color-secondary-gray-200); border-radius: var(--rmx-radius-md);
+          padding: var(--rmx-space-xl) var(--rmx-space-md) var(--rmx-space-md);
+          display: flex; flex-direction: column; align-items: center; gap: var(--rmx-space-md); min-height: 150px; justify-content: center; overflow: hidden; }
+  .dont .ex { display: flex; align-items: center; justify-content: center; flex: 1; }
+  .dont .x {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 7rem; font-weight: var(--rmx-font-weight-ultra);
+    color: var(--rmx-color-secondary-gray-400); opacity: 0.28; pointer-events: none; line-height: 1;
+  }
+  .dont .why { font-size: var(--rmx-font-size-small); color: var(--rmx-color-secondary-gray-700);
+               text-align: center; z-index: 1; }
+  .dont .why b { color: var(--rmx-color-primary-red); }
+
+  footer { padding: var(--rmx-space-2xl) var(--rmx-space-xl); text-align: center;
+           color: var(--rmx-color-secondary-gray-500); font-size: var(--rmx-font-size-caption); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="r">RE</span><span class="b">/</span><span class="r">MAX</span><span class="op">OPERATION</span></div>
+  <nav>
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#logo">Logo</a>
+    <a href="#lockup">Lockup</a>
+    <a href="#globo">Globo</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#acessibilidade">Acessibilidade</a>
+    <a href="#donts">Não fazer</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== INTRO ===================== -->
+  <section style="border-bottom:none;">
+    <div class="eyebrow">Design System</div>
+    <h2 style="font-size:var(--rmx-font-size-display); font-weight:var(--rmx-font-weight-ultra);">RE/MAX OPERATION</h2>
+    <p class="lead">Living style guide gerado a partir de um <b>sourcebook único de tokens</b>
+      (<code>tokens/tokens.json</code>). Toda cor e fonte desta página vem de variáveis
+      <code>--rmx-*</code> — nada está hard-coded. O nome <b>OPERATION</b> segue exatamente a
+      norma do manual para nomes de operação: Gotham Medium, cinza ou azul, travado ao logotipo.</p>
+  </section>
+
+  <!-- ===================== CORES ===================== -->
+  <section id="cores">
+    <div class="eyebrow">01 · Cores</div>
+    <h2>Paleta</h2>
+    <p class="lead">O tricolor vermelho, branco e azul identifica a marca à primeira vista.</p>
+
+    <h3 class="sub">Primárias</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-primary-red)"></div>
+        <div class="meta"><div class="name">primary / red</div>
+          <div class="spec">#DC1C2E · RGB 220/28/46<br>CMYK 4/100/90/3 · Pantone 1795</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-primary-blue)"></div>
+        <div class="meta"><div class="name">primary / blue</div>
+          <div class="spec">#004E9B · RGB 0/78/155<br>CMYK 100/75/0/8 · Pantone 293</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-primary-white); border-bottom:1px solid var(--rmx-color-secondary-gray-200)"></div>
+        <div class="meta"><div class="name">primary / white</div>
+          <div class="spec">#FFFFFF · RGB 255/255/255<br>CMYK 0/0/0/0</div></div></div>
+    </div>
+
+    <h3 class="sub">Secundárias <span style="font-size:var(--rmx-font-size-caption); color:var(--rmx-color-secondary-gray-500); font-weight:var(--rmx-font-weight-book)">— apoio; nunca em logo/tipografia/globo</span></h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-red-dark)"></div>
+        <div class="meta"><div class="name">secondary / red-dark</div><div class="spec">#B2292E · 178/41/46<br>21/96/90/12 · Pantone 1805</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-blue-navy)"></div>
+        <div class="meta"><div class="name">secondary / blue-navy</div><div class="spec">#002F6D · 0/47/109<br>100/86/29/23 · Pantone 294</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-blue-mid)"></div>
+        <div class="meta"><div class="name">secondary / blue-mid</div><div class="spec">#007DC3 · 0/125/195<br>89/43/0/0 · Pantone 285</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-blue-light)"></div>
+        <div class="meta"><div class="name">secondary / blue-light</div><div class="spec">#A4D7F4 · 164/215/244<br>33/3/0/0 · Pantone 291</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-gray-700)"></div>
+        <div class="meta"><div class="name">secondary / gray-700</div><div class="spec">#5F6062 · 95/96/98<br>0/0/0/77 · Pantone 425</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-gray-500)"></div>
+        <div class="meta"><div class="name">secondary / gray-500</div><div class="spec">#7E8083 · 126/128/131<br>0/0/0/61 · Pantone 424</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-gray-400)"></div>
+        <div class="meta"><div class="name">secondary / gray-400</div><div class="spec">#949CA1 · 148/156/161<br>5/0/0/45 · Pantone 430</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-secondary-gray-200)"></div>
+        <div class="meta"><div class="name">secondary / gray-200</div><div class="spec">#C4C6C8 · 196/198/200<br>0/0/0/26 · Pantone 421</div></div></div>
+    </div>
+
+    <h3 class="sub">Globo <span style="font-size:var(--rmx-font-size-caption); color:var(--rmx-color-secondary-gray-500); font-weight:var(--rmx-font-weight-book)">— uso restrito ao balão</span></h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-red-base)"></div><div class="meta"><div class="name">globe / red-base</div><div class="spec">#DC1C2E · 220/28/46 · (A)</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-blue-base)"></div><div class="meta"><div class="name">globe / blue-base</div><div class="spec">#004E9B · 0/61/165 · (B)</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-red-12k)"></div><div class="meta"><div class="name">globe / red-12k</div><div class="spec">#C61828 · 198/24/40<br>vermelho +12% preto</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-blue-17k)"></div><div class="meta"><div class="name">globe / blue-17k</div><div class="spec">#004185 · 0/55/140<br>azul +17% preto</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-red-27k)"></div><div class="meta"><div class="name">globe / red-27k</div><div class="spec">#A51220 · 165/18/32<br>verm. +4%C +27%K</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-blue-32k)"></div><div class="meta"><div class="name">globe / blue-32k</div><div class="spec">#003471 · 0/45/111<br>azul +32% preto</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-gray-90)"></div><div class="meta"><div class="name">globe / gray-90</div><div class="spec">#414042 · 65/64/66<br>cesta/sombra</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rmx-color-globe-gray-75)"></div><div class="meta"><div class="name">globe / gray-75</div><div class="spec">#636466 · 98/99/102 · sombra</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(180deg,var(--rmx-color-globe-gradient-from),var(--rmx-color-globe-gradient-to)); border-bottom:1px solid var(--rmx-color-secondary-gray-200)"></div><div class="meta"><div class="name">globe / gradient</div><div class="spec">#EBEFF8 → #FFFFFF<br>gradiente central</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== TIPOGRAFIA ===================== -->
+  <section id="tipografia">
+    <div class="eyebrow">02 · Tipografia</div>
+    <h2>Gotham + Arial</h2>
+    <p class="lead">Principal <b>Gotham</b> (título, baixa e copy) com fallback
+      <code>"Gotham", "Montserrat", Arial, sans-serif</code>. Secundária <b>Arial</b>.</p>
+
+    <div class="typescale">
+      <div><span class="tag">display · ultra · 56</span><span style="font-size:var(--rmx-font-size-display); font-weight:var(--rmx-font-weight-ultra); letter-spacing:var(--rmx-letter-spacing-tight)">Agentes sobresalientes</span></div>
+      <div><span class="tag">title · bold · 40</span><span style="font-size:var(--rmx-font-size-title); font-weight:var(--rmx-font-weight-bold)">Resultados sobresalientes</span></div>
+      <div><span class="tag">subtitle · medium · 28</span><span style="font-size:var(--rmx-font-size-subtitle); font-weight:var(--rmx-font-weight-medium)">Subtítulo da seção</span></div>
+      <div><span class="tag">heading · medium · 22</span><span style="font-size:var(--rmx-font-size-heading); font-weight:var(--rmx-font-weight-medium)">Cabeçalho menor</span></div>
+      <div><span class="tag">body-lg · book · 18</span><span style="font-size:var(--rmx-font-size-body-lg); font-weight:var(--rmx-font-weight-book)">Corpo grande para leitura confortável.</span></div>
+      <div><span class="tag">body · book · 16</span><span style="font-size:var(--rmx-font-size-body); font-weight:var(--rmx-font-weight-book)">Corpo padrão do texto.</span></div>
+      <div><span class="tag">caption · book · 14</span><span style="font-size:var(--rmx-font-size-caption)">Legenda e apoio.</span></div>
+      <div><span class="tag">small · medium · 12</span><span style="font-size:var(--rmx-font-size-small); font-weight:var(--rmx-font-weight-medium); letter-spacing:var(--rmx-letter-spacing-wide); text-transform:uppercase">Label / eyebrow</span></div>
+    </div>
+
+    <h3 class="sub">Pesos do Gotham</h3>
+    <div class="weights">
+      <div style="font-weight:var(--rmx-font-weight-light)">Gotham Light</div>
+      <div style="font-weight:var(--rmx-font-weight-book)">Gotham Book</div>
+      <div style="font-weight:var(--rmx-font-weight-medium)">Gotham Medium</div>
+      <div style="font-weight:var(--rmx-font-weight-medium); font-style:italic">Gotham Medium Italic</div>
+      <div style="font-weight:var(--rmx-font-weight-bold)">Gotham Bold</div>
+      <div style="font-weight:var(--rmx-font-weight-ultra)">Gotham Ultra</div>
+    </div>
+  </section>
+
+  <!-- ===================== LOGO ===================== -->
+  <section id="logo">
+    <div class="eyebrow">03 · Logo</div>
+    <h2>Versões do logotipo</h2>
+    <p class="lead">Três versões obrigatórias do logotipo institucional. O símbolo <code>®</code>
+      aparece <b>apenas no logotipo institucional puro</b> — nunca no lockup de operação.</p>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <span class="wm wm--full" style="font-size:2.6rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span><span class="reg red">®</span></span>
+        <span class="cap">Full Color</span>
+      </div>
+      <div class="logo-card">
+        <span class="wm wm--black" style="font-size:2.6rem"><span>RE</span><span>/</span><span>MAX</span><span class="reg">®</span></span>
+        <span class="cap">Todo Negro</span>
+      </div>
+      <div class="logo-card dark">
+        <span class="wm wm--white" style="font-size:2.6rem"><span>RE</span><span>/</span><span>MAX</span><span class="reg">®</span></span>
+        <span class="cap">Todo Branco</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOCKUP OPERATION ===================== -->
+  <section id="lockup">
+    <div class="eyebrow">03 · Lockup</div>
+    <h2>RE/MAX OPERATION</h2>
+    <p class="lead">OPERATION em <b>Gotham Medium</b>, só <b>cinza #414042</b> ou <b>azul #004E9B</b>.
+      Abaixo = <b>50%</b> da altura · Ao lado = <b>100%</b> · espaçamento = <b>haste do "M"</b> ·
+      <b>sem ®</b>. Toda a geometria deriva dos tokens <code>--rmx-logo-*</code>.</p>
+
+    <div class="lockup-row">
+      <div class="lockup-card">
+        <div class="lockup below op-gray" style="--h:64px">
+          <div class="stack">
+            <span class="wm wm--full wordmark"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span>
+            <span class="op">OPERATION</span>
+          </div>
+        </div>
+        <span class="cap">placement <b>below</b> · color <b>gray</b> · 50%</span>
+      </div>
+
+      <div class="lockup-card">
+        <div class="lockup beside op-blue" style="--h:48px">
+          <div class="stack">
+            <span class="wm wm--full wordmark"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span>
+            <span class="op">OPERATION</span>
+          </div>
+        </div>
+        <span class="cap">placement <b>beside</b> · color <b>blue</b> · 100%</span>
+      </div>
+    </div>
+
+    <div class="lockup-row" style="margin-top:var(--rmx-space-lg)">
+      <div class="lockup-card">
+        <div class="lockup below op-gray with-globe" style="--h:54px">
+          <img class="globe" src="../assets/globe-remax.svg" alt="Globo RE/MAX OPERATION (representação)" />
+          <div class="stack">
+            <span class="wm wm--full wordmark"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span>
+            <span class="op">OPERATION</span>
+          </div>
+        </div>
+        <span class="cap">withGlobe · globo afastado <b>50%</b> da altura do RE/MAX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GLOBO ===================== -->
+  <section id="globo">
+    <div class="eyebrow">04 · Globo</div>
+    <h2>O balão "Presente"</h2>
+    <p class="lead">O globo <b>não pode ser alterado</b>: só colorido (nunca P&B/foto), sobre
+      <b>fundo neutro</b>, sem sobreposições. Em produção, use o <b>ativo oficial</b> — a imagem
+      abaixo é uma <b>representação</b> a ser substituída.</p>
+    <div class="globe-wrap">
+      <div class="globe-stage">
+        <img src="../assets/globe-remax.svg" alt="Globo RE/MAX OPERATION (representação — substituir pelo ativo oficial)" />
+      </div>
+      <div style="max-width:42ch">
+        <p style="margin:0 0 var(--rmx-space-sm)"><span class="badge badge--soft">Presente</span></p>
+        <p style="font-size:var(--rmx-font-size-caption); color:var(--rmx-color-secondary-gray-700)">
+          Para requisitos técnicos que não permitam a aplicação correta do globo,
+          use o <b>logotipo RE/MAX OPERATION</b> no lugar. Substitua
+          <code>assets/globe-remax.svg</code> pelo arquivo oficial intocado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPONENTES ===================== -->
+  <section id="componentes">
+    <div class="eyebrow">Componentes</div>
+    <h2>Botões &amp; Badges</h2>
+    <p class="lead">Tudo via tokens. Botão primário usa <b>branco sobre azul</b> (8.2:1, AAA).</p>
+    <h3 class="sub">Buttons</h3>
+    <div class="row">
+      <button class="btn btn--primary">Primário</button>
+      <button class="btn btn--danger">Ênfase</button>
+      <button class="btn btn--secondary">Secundário</button>
+    </div>
+    <h3 class="sub">Badges</h3>
+    <div class="row">
+      <span class="badge badge--red">Novo</span>
+      <span class="badge badge--blue">Premium</span>
+      <span class="badge badge--soft">Destaque</span>
+      <span class="badge badge--neutral">Rascunho</span>
+    </div>
+  </section>
+
+  <!-- ===================== ACESSIBILIDADE ===================== -->
+  <section id="acessibilidade">
+    <div class="eyebrow">Acessibilidade</div>
+    <h2>Pares de contraste (WCAG 2.1)</h2>
+    <table>
+      <thead><tr><th>Texto</th><th>Fundo</th><th>Razão</th><th>Nível</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>Branco</td><td>Azul #004E9B</td><td>8.2:1</td><td><span class="pill aaa">AAA</span></td><td>Botão primário</td></tr>
+        <tr><td>Branco</td><td>Vermelho #DC1C2E</td><td>4.9:1</td><td><span class="pill aa">AA</span></td><td>Botão ênfase / badge</td></tr>
+        <tr><td>Branco</td><td>Navy #002F6D</td><td>12.9:1</td><td><span class="pill aaa">AAA</span></td><td>Headers escuros</td></tr>
+        <tr><td>Gray-700 #5F6062</td><td>Branco</td><td>6.3:1</td><td><span class="pill aa">AA</span></td><td>Texto de corpo</td></tr>
+        <tr><td>Navy #002F6D</td><td>Branco</td><td>12.9:1</td><td><span class="pill aaa">AAA</span></td><td>Texto sobre branco</td></tr>
+        <tr><td>Vermelho #DC1C2E</td><td>Branco</td><td>4.9:1</td><td><span class="pill aa">AA</span></td><td>Só destaques/títulos</td></tr>
+        <tr><td>Preto #000000</td><td>Branco</td><td>21:1</td><td><span class="pill aaa">AAA</span></td><td>Logo Todo Negro</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== NÃO FAZER ===================== -->
+  <section id="donts" style="border-bottom:none;">
+    <div class="eyebrow" style="color:var(--rmx-color-primary-red)">05 · Usos incorretos</div>
+    <h2>❌ Não fazer</h2>
+    <p class="lead">Galeria de vetos do manual aplicada ao lockup de operação.</p>
+    <div class="donts">
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex"><span class="wm wm--full" style="font-size:1.6rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span><span class="reg red">®</span></span></div>
+        <div class="why">Usar <b>®</b> no nome da operação.</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex"><img src="../assets/globe-remax.svg" style="height:54px" alt=""/><span class="op" style="font-family:var(--rmx-font-family-primary); font-weight:var(--rmx-font-weight-medium); color:var(--rmx-color-logo-operation-gray); text-transform:uppercase; margin-left:.4em">OPERATION</span></div>
+        <div class="why"><b>Substituir</b> o logotipo pelo globo no nome.</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex"><span class="wm wm--full" style="font-size:1.6rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span><span class="op" style="font-weight:var(--rmx-font-weight-medium); color:var(--rmx-color-logo-operation-gray); text-transform:uppercase">OPERATION</span></div>
+        <div class="why"><b>Aproximar</b> sem respeitar a proporção (haste do "M").</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex" style="position:relative"><span class="wm wm--full" style="font-size:1.5rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span><span style="position:absolute; font-size:3rem; color:var(--rmx-color-secondary-gray-500); opacity:.6">▦</span></div>
+        <div class="why"><b>Sobrepor</b> elementos gráficos sobre o logo.</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex" style="flex-direction:column"><span class="wm wm--full" style="font-size:1.6rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span><span class="op" style="font-weight:var(--rmx-font-weight-medium); color:var(--rmx-color-logo-operation-gray); text-transform:uppercase; font-size:.4rem">OPERATION</span></div>
+        <div class="why">Nome <b>menor que 50%</b> do tamanho.</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex" style="flex-direction:column"><span class="wm wm--full" style="font-size:1.2rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span><span class="op" style="font-weight:var(--rmx-font-weight-medium); color:var(--rmx-color-logo-operation-gray); text-transform:uppercase; font-size:1.7rem">OPERATION</span></div>
+        <div class="why">Nome <b>maior que 100%</b> do tamanho.</div></div>
+
+      <div class="dont"><div class="x">✕</div>
+        <div class="ex" style="flex-direction:column"><span class="wm wm--full" style="font-size:1.6rem"><span class="red">RE</span><span class="blue">/</span><span class="red">MAX</span></span><span style="font-family:var(--rmx-font-family-primary); font-weight:var(--rmx-font-weight-medium); color:#1a9d4b; text-transform:uppercase; font-size:.8rem">OPERATION</span></div>
+        <div class="why">Cor <b>fora</b> de cinza/azul.</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  RE/MAX OPERATION Design System · gerado a partir de <code>tokens/tokens.json</code> ·
+  As cores/fontes desta página são 100% tokens.
+</footer>
+
+</body>
+</html>

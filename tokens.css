@@ -1,0 +1,144 @@
+/* =====================================================================
+   RE/MAX OPERATION — Design Tokens (CSS Custom Properties)
+   DERIVED FROM tokens/tokens.json — do not edit color/font values by hand.
+   Regenerate this file from tokens.json (Style Dictionary or the build script).
+   Prefix: --rmx-  (RE/MAX)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   TIPOGRAFIA — Gotham é fonte COMERCIAL (licenciada).
+   Aponte os @font-face abaixo para os arquivos licenciados do cliente.
+   Enquanto a licença não estiver disponível, o fallback "Montserrat",
+   Arial assume automaticamente (Montserrat é o substituto livre mais
+   próximo do Gotham).  Descomente e ajuste os caminhos dos .woff2.
+   --------------------------------------------------------------------- */
+/*
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-Book.woff2") format("woff2");
+  font-weight: 400;            // Gotham Book = regular
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-Light.woff2") format("woff2");
+  font-weight: 300;            // Gotham Light
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-Medium.woff2") format("woff2");
+  font-weight: 500;            // Gotham Medium — peso do nome OPERATION
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-MediumItalic.woff2") format("woff2");
+  font-weight: 500;            // Gotham Medium Italic
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-Bold.woff2") format("woff2");
+  font-weight: 700;            // Gotham Bold
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../assets/fonts/Gotham-Ultra.woff2") format("woff2");
+  font-weight: 900;            // Gotham Ultra
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* ---------- COLOR · PRIMARY (tricolor da marca) ---------- */
+  --rmx-color-primary-red: #DC1C2E;   /* RGB 220/28/46 · CMYK 4/100/90/3 · Pantone 1795 */
+  --rmx-color-primary-blue: #004E9B;  /* RGB 0/78/155 · CMYK 100/75/0/8 · Pantone 293 */
+  --rmx-color-primary-white: #FFFFFF; /* tricolor: terceira cor / fundo neutro */
+
+  /* ---------- COLOR · SECONDARY (apoio — nunca em logo/tipografia/globo) ---------- */
+  --rmx-color-secondary-red-dark: #B2292E;   /* Pantone 1805 */
+  --rmx-color-secondary-blue-navy: #002F6D;  /* Pantone 294 */
+  --rmx-color-secondary-blue-mid: #007DC3;   /* Pantone 285 */
+  --rmx-color-secondary-blue-light: #A4D7F4; /* Pantone 291 */
+  --rmx-color-secondary-gray-700: #5F6062;   /* Pantone 425 — texto de corpo */
+  --rmx-color-secondary-gray-500: #7E8083;   /* Pantone 424 */
+  --rmx-color-secondary-gray-400: #949CA1;   /* Pantone 430 */
+  --rmx-color-secondary-gray-200: #C4C6C8;   /* Pantone 421 — divisórias */
+
+  /* ---------- COLOR · GLOBE (uso RESTRITO ao globo) ---------- */
+  --rmx-color-globe-red-base: #DC1C2E;
+  --rmx-color-globe-blue-base: #004E9B;       /* manual anota RGB 0/61/165; HEX canônico de tela */
+  --rmx-color-globe-red-12k: #C61828;
+  --rmx-color-globe-blue-17k: #004185;
+  --rmx-color-globe-red-27k: #A51220;
+  --rmx-color-globe-blue-32k: #003471;
+  --rmx-color-globe-gray-90: #414042;
+  --rmx-color-globe-gray-75: #636466;
+  --rmx-color-globe-gradient-from: #EBEFF8;
+  --rmx-color-globe-gradient-to: #FFFFFF;
+
+  /* ---------- COLOR · LOGO ---------- */
+  --rmx-color-logo-black: #000000;            /* logo "Todo Negro" */
+  --rmx-color-logo-operation-gray: #414042;   /* OPERATION cinza (única opção 1 de 2) */
+  --rmx-color-logo-operation-blue: #004E9B;   /* OPERATION azul (única opção 2 de 2) */
+
+  /* ---------- FONT · FAMILY ---------- */
+  /* Fallback explícito: Gotham (licenciada) -> Montserrat (livre, mais próximo) -> Arial */
+  --rmx-font-family-primary: "Gotham", "Montserrat", Arial, sans-serif;
+  --rmx-font-family-secondary: Arial, Helvetica, sans-serif;
+
+  /* ---------- FONT · WEIGHT (pesos do Gotham) ---------- */
+  --rmx-font-weight-light: 300;   /* Gotham Light */
+  --rmx-font-weight-book: 400;    /* Gotham Book (regular) */
+  --rmx-font-weight-medium: 500;  /* Gotham Medium — OPERATION */
+  --rmx-font-weight-bold: 700;    /* Gotham Bold */
+  --rmx-font-weight-ultra: 900;   /* Gotham Ultra */
+
+  /* ---------- FONT · SIZE (escala tipográfica) ---------- */
+  --rmx-font-size-display: 3.5rem;   /* 56px */
+  --rmx-font-size-title: 2.5rem;     /* 40px */
+  --rmx-font-size-subtitle: 1.75rem; /* 28px */
+  --rmx-font-size-heading: 1.375rem; /* 22px */
+  --rmx-font-size-body-lg: 1.125rem; /* 18px */
+  --rmx-font-size-body: 1rem;        /* 16px */
+  --rmx-font-size-caption: 0.875rem; /* 14px */
+  --rmx-font-size-small: 0.75rem;    /* 12px */
+
+  /* ---------- FONT · LINE-HEIGHT ---------- */
+  --rmx-line-height-tight: 1.1;
+  --rmx-line-height-snug: 1.25;
+  --rmx-line-height-normal: 1.5;
+  --rmx-line-height-relaxed: 1.625;
+
+  /* ---------- FONT · LETTER-SPACING ---------- */
+  --rmx-letter-spacing-tight: -0.01em;
+  --rmx-letter-spacing-normal: 0em;
+  --rmx-letter-spacing-wide: 0.08em;
+
+  /* ---------- SPACE ---------- */
+  --rmx-space-xs: 4px;
+  --rmx-space-sm: 8px;
+  --rmx-space-md: 16px;
+  --rmx-space-lg: 24px;
+  --rmx-space-xl: 32px;
+  --rmx-space-2xl: 48px;
+
+  /* ---------- RADIUS ---------- */
+  --rmx-radius-sm: 4px;
+  --rmx-radius-md: 8px;
+  --rmx-radius-pill: 999px;
+
+  /* ---------- LOGO RULES (constantes geométricas do manual) ---------- */
+  --rmx-logo-operation-below-ratio: 0.5; /* OPERATION abaixo = 50% da altura do RE/MAX */
+  --rmx-logo-operation-beside-ratio: 1;  /* OPERATION ao lado = 100% (mesma altura) */
+  --rmx-logo-gap-m-stem: 0.12;           /* gap = largura da haste vertical do "M" */
+  --rmx-logo-globe-gap-ratio: 0.5;       /* globo afastado 50% da altura do RE/MAX */
+}
